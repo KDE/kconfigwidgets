@@ -36,9 +36,10 @@ void tst_KStandardAction::shortcutForActionId()
 
 void tst_KStandardAction::changingShortcut()
 {
-#if !HAVE_QTDBUS
-    QSKIP("DBus notifications are disabled");
-#endif
+    // FIXME?
+    // #if !HAVE_QTDBUS
+    //    QSKIP("DBus notifications are disabled");
+    // #endif
 
     // GIVEN
     KStandardShortcut::saveShortcut(KStandardShortcut::Cut, KStandardShortcut::hardcodedDefaultShortcut(KStandardShortcut::Cut));

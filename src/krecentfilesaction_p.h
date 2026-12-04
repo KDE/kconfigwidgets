@@ -19,49 +19,44 @@
 
 #include "krecentfilesaction.h"
 
+#include <KRecentFilesModel>
+
+#include <QHash>
+#include <QVector>
+
 class KRecentFilesActionPrivate
 {
     Q_DECLARE_PUBLIC(KRecentFilesAction)
 
 public:
     explicit KRecentFilesActionPrivate(KRecentFilesAction *parent)
-        : q_ptr(parent)
-    {
-    }
-
-    virtual ~KRecentFilesActionPrivate()
+        : m_model(new KRecentFilesModel(parent))
+        , q_ptr(parent)
     {
     }
 
     void init();
 
-    void urlSelected(QAction *);
+    void onRowsInserted(const QModelIndex &parent, int first, int last);
+    void onRowsRemoved(const QModelIndex &parent, int first, int last);
+    void onDataChanged(const QModelIndex &topLeft, const QModelIndex &bottomRight);
+    void rebuildActions();
+    void updateMenuState();
 
-    int m_maxItems = 10;
+    void updateAction(QAction *action, int row);
+    // Use a caller-provided action for an URL that is already in the model.
+    void replaceAction(const QUrl &url, QAction *action);
 
-    struct RecentActionInfo {
-        QAction *action = nullptr;
-        QUrl url;
-        QString shortName;
-        QMimeType mimeType;
-    };
-    std::vector<RecentActionInfo> m_recentActions;
+    KRecentFilesModel *m_model = nullptr;
 
-    std::vector<RecentActionInfo>::iterator findByUrl(const QUrl &url)
-    {
-        return std::find_if(m_recentActions.begin(), m_recentActions.end(), [&url](const RecentActionInfo &info) {
-            return info.url == url;
-        });
-    }
+    // Indexed like the model rows: newest first. A nullptr is a placeholder
+    // for an action that was handed back to the caller through removeAction().
+    QVector<QAction *> m_recentActions;
+    QHash<QAction *, QUrl> m_urlForAction;
+    QHash<QUrl, QAction *> m_customActions;
 
-    std::vector<RecentActionInfo>::iterator findByAction(const QAction *action)
-    {
-        return std::find_if(m_recentActions.begin(), m_recentActions.end(), [action](const RecentActionInfo &info) {
-            return info.action == action;
-        });
-    }
-
-    void removeAction(std::vector<RecentActionInfo>::iterator it);
+    // Set while addAction() reuses an action that is already managed by us.
+    QAction *m_reusedAction = nullptr;
 
     QAction *m_noEntriesAction = nullptr;
     QAction *clearSeparator = nullptr;

@@ -17,26 +17,18 @@
 #include "krecentfilesaction.h"
 #include "krecentfilesaction_p.h"
 
-#include <QActionGroup>
+#include <QAction>
 #include <QDir>
+#include <QFontMetrics>
 #include <QGuiApplication>
+#include <QIcon>
 #include <QMenu>
-#include <QMimeDatabase>
 #include <QScreen>
 
-#if HAVE_QTDBUS
-#include <QDBusConnectionInterface>
-#include <QDBusInterface>
-#include <QDBusMessage>
-#endif
+#include <utility>
 
-#include <KConfig>
-#include <KConfigGroup>
 #include <KLocalizedString>
 #include <KShell>
-
-#include <memory_resource>
-#include <set>
 
 KRecentFilesAction::KRecentFilesAction(QObject *parent)
     : KSelectAction(parent)
@@ -85,72 +77,33 @@ void KRecentFilesActionPrivate::init()
     clearAction->setObjectName(QStringLiteral("clear_action"));
     clearAction->setVisible(false);
     q->setEnabled(false);
+
     q->connect(q, &KSelectAction::actionTriggered, q, [this](QAction *action) {
-        urlSelected(action);
-    });
-
-    q->connect(q->menu(), &QMenu::aboutToShow, q, [q] {
-        std::vector<RecentActionInfo> &recentActions = q->d_ptr->m_recentActions;
-        // Set icons lazily based on the mimetype
-        for (auto action : recentActions) {
-            if (action.action->icon().isNull()) {
-                if (!action.mimeType.isValid()) {
-                    action.mimeType = QMimeDatabase().mimeTypeForFile(action.url.path(), QMimeDatabase::MatchExtension);
-                }
-
-                if (!action.mimeType.isDefault()) {
-                    action.action->setIcon(QIcon::fromTheme(action.mimeType.iconName()));
-                }
-            }
+        const auto it = m_urlForAction.constFind(action);
+        if (it != m_urlForAction.cend()) {
+            Q_EMIT q_ptr->urlSelected(it.value());
         }
     });
+
+    // The model owns the recent files; the menu actions are just a view of it.
+    q->connect(m_model, &QAbstractItemModel::modelReset, q, [this] {
+        rebuildActions();
+    });
+    q->connect(m_model, &QAbstractItemModel::rowsInserted, q, [this](const QModelIndex &parent, int first, int last) {
+        onRowsInserted(parent, first, last);
+    });
+    q->connect(m_model, &QAbstractItemModel::rowsRemoved, q, [this](const QModelIndex &parent, int first, int last) {
+        onRowsRemoved(parent, first, last);
+    });
+    // dataChanged?
 }
 
 KRecentFilesAction::~KRecentFilesAction() = default;
 
-void KRecentFilesActionPrivate::urlSelected(QAction *action)
-{
-    Q_Q(KRecentFilesAction);
-
-    auto it = findByAction(action);
-
-    Q_ASSERT(it != m_recentActions.cend()); // Should never happen
-
-    const QUrl url = it->url; // BUG: 461448; see iterator invalidation rules
-    Q_EMIT q->urlSelected(url);
-}
-
-// TODO: remove this helper function, it will crash if you use it in a loop
-void KRecentFilesActionPrivate::removeAction(std::vector<RecentActionInfo>::iterator it)
-{
-    Q_Q(KRecentFilesAction);
-    delete q->KSelectAction::removeAction(it->action);
-    m_recentActions.erase(it);
-}
-
-int KRecentFilesAction::maxItems() const
+KRecentFilesModel *KRecentFilesAction::model() const
 {
     Q_D(const KRecentFilesAction);
-    return d->m_maxItems;
-}
-
-void KRecentFilesAction::setMaxItems(int maxItems)
-{
-    Q_D(KRecentFilesAction);
-    // set new maxItems
-    d->m_maxItems = std::max(maxItems, 0);
-
-    // Remove all excess items, oldest (i.e. first added) first
-    const int difference = static_cast<int>(d->m_recentActions.size()) - d->m_maxItems;
-    if (difference > 0) {
-        auto beginIt = d->m_recentActions.begin();
-        auto endIt = d->m_recentActions.begin() + difference;
-        for (auto it = beginIt; it < endIt; ++it) {
-            // Remove the action from the menus, action groups ...etc
-            delete KSelectAction::removeAction(it->action);
-        }
-        d->m_recentActions.erase(beginIt, endIt);
-    }
+    return d->m_model;
 }
 
 static QString titleWithSensibleWidth(const QString &nameValue, const QString &value)
@@ -186,232 +139,222 @@ static QString titleWithSensibleWidth(const QString &nameValue, const QString &v
     return title;
 }
 
+void KRecentFilesActionPrivate::updateAction(QAction *action, int row)
+{
+    const QModelIndex index = m_model->index(row);
+    const QUrl url = m_model->data(index, KRecentFilesModel::UrlRole).toUrl();
+
+    QString value = url.toDisplayString(QUrl::PreferLocalFile);
+#ifdef Q_OS_WIN
+    if (url.isLocalFile()) {
+        value = QDir::toNativeSeparators(value);
+    }
+#endif
+    const QString title = m_model->data(index, KRecentFilesModel::TitleRole).toString();
+    action->setText(titleWithSensibleWidth(title, KShell::tildeCollapse(value)));
+    action->setIcon(qvariant_cast<QIcon>(m_model->data(index, Qt::DecorationRole)));
+    action->setToolTip(m_model->data(index, Qt::ToolTipRole).toString());
+}
+
+void KRecentFilesActionPrivate::onRowsInserted(const QModelIndex &parent, int first, int last)
+{
+    Q_Q(KRecentFilesAction);
+    if (parent.isValid()) {
+        return;
+    }
+
+    // Insert before the action that currently occupies the first new row,
+    // or before the "No Entries" action when appending at the end.
+    QAction *before = m_recentActions.value(first, m_noEntriesAction);
+    for (int row = first; row <= last; ++row) {
+        const QUrl url = m_model->data(m_model->index(row), KRecentFilesModel::UrlRole).toUrl();
+
+        QAction *action = new QAction;
+        updateAction(action, row);
+        q->KSelectAction::insertAction(before, action);
+
+        m_recentActions.insert(row, action);
+        m_urlForAction.insert(action, url);
+    }
+
+    updateMenuState();
+}
+
+void KRecentFilesActionPrivate::onRowsRemoved(const QModelIndex &parent, int first, int last)
+{
+    Q_Q(KRecentFilesAction);
+    if (parent.isValid()) {
+        return;
+    }
+
+    // Work backwards so the row numbers stay valid while removing.
+    for (int row = last; row >= first; --row) {
+        QAction *action = m_recentActions.takeAt(row);
+        if (!action) {
+            // Handed back to the caller by removeAction() already.
+            continue;
+        }
+
+        const QUrl url = m_urlForAction.take(action);
+        m_customActions.remove(url);
+
+        if (action == m_reusedAction) {
+            // Being re-added by addAction()
+            m_reusedAction = nullptr;
+            q->KSelectAction::removeAction(action);
+            continue;
+        }
+
+        q->KSelectAction::removeAction(action)->deleteLater();
+    }
+
+    updateMenuState();
+}
+
+void KRecentFilesActionPrivate::rebuildActions()
+{
+    Q_Q(KRecentFilesAction);
+
+    for (QAction *action : std::as_const(m_recentActions)) {
+        if (action) {
+            q->KSelectAction::removeAction(action)->deleteLater();
+        }
+    }
+    m_recentActions.clear();
+    m_urlForAction.clear();
+    // Custom actions were part of the removed actions and are deleted with them.
+    m_customActions.clear();
+
+    if (m_model->rowCount() > 0) {
+        onRowsInserted(QModelIndex(), 0, m_model->rowCount() - 1);
+    } else {
+        updateMenuState();
+    }
+}
+
+void KRecentFilesActionPrivate::updateMenuState()
+{
+    Q_Q(KRecentFilesAction);
+
+    const bool hasEntries = !m_recentActions.isEmpty();
+    m_noEntriesAction->setVisible(!hasEntries);
+    clearSeparator->setVisible(hasEntries);
+    clearAction->setVisible(hasEntries);
+    q->setEnabled(hasEntries);
+}
+
+void KRecentFilesActionPrivate::replaceAction(const QUrl &url, QAction *action)
+{
+    Q_Q(KRecentFilesAction);
+
+    QAction *oldAction = m_urlForAction.key(url, nullptr);
+    if (!oldAction || oldAction == action) {
+        return;
+    }
+
+    const int row = m_recentActions.indexOf(oldAction);
+    Q_ASSERT(row >= 0);
+    QAction *before = m_recentActions.value(row + 1, m_noEntriesAction);
+
+    q->KSelectAction::removeAction(oldAction)->deleteLater();
+    m_recentActions[row] = action;
+    m_urlForAction.remove(oldAction);
+    m_urlForAction.insert(action, url);
+    m_customActions.insert(url, action);
+    q->KSelectAction::insertAction(before, action);
+}
+
+int KRecentFilesAction::maxItems() const
+{
+    Q_D(const KRecentFilesAction);
+    return d->m_model->maxItems();
+}
+
+void KRecentFilesAction::setMaxItems(int maxItems)
+{
+    Q_D(KRecentFilesAction);
+    d->m_model->setMaxItems(maxItems);
+}
+
 void KRecentFilesAction::addUrl(const QUrl &url, const QString &name)
 {
     addUrl(url, name, QString());
 }
 
-void KRecentFilesAction::addUrl(const QUrl &url, const QString &name, const QString &mimeTypeStr)
+void KRecentFilesAction::addUrl(const QUrl &url, const QString &name, const QString &mimeType)
 {
     Q_D(KRecentFilesAction);
-
-    // ensure we never add items if we want none
-    if (d->m_maxItems == 0) {
-        return;
-    }
-
-    if (url.isLocalFile() && url.toLocalFile().startsWith(QDir::tempPath())) {
-        return;
-    }
-
-    // Remove url if it already exists in the list
-    removeUrl(url);
-
-    // Remove oldest item if already maxItems in list
-    Q_ASSERT(d->m_maxItems > 0);
-    if (static_cast<int>(d->m_recentActions.size()) == d->m_maxItems) {
-        d->removeAction(d->m_recentActions.begin());
-    }
-
-    const QString pathOrUrl(url.toDisplayString(QUrl::PreferLocalFile));
-    const QString tmpName = !name.isEmpty() ? name : url.fileName();
-#ifdef Q_OS_WIN
-    const QString file = url.isLocalFile() ? QDir::toNativeSeparators(pathOrUrl) : pathOrUrl;
-#else
-    const QString file = pathOrUrl;
-#endif
-
-    d->m_noEntriesAction->setVisible(false);
-    d->clearSeparator->setVisible(true);
-    d->clearAction->setVisible(true);
-    setEnabled(true);
-    // add file to list
-    const QString title = titleWithSensibleWidth(tmpName, KShell::tildeCollapse(file));
-
-#if HAVE_QTDBUS
-    static bool isKdeSession = qgetenv("XDG_CURRENT_DESKTOP") == "KDE";
-    if (isKdeSession) {
-        const QDBusConnection bus = QDBusConnection::sessionBus();
-        if (bus.isConnected()
-            && bus.interface()->isServiceRegistered(QStringLiteral("org.kde.ActivityManager"))
-            // skip files in hidden directories
-            && !url.path().contains(QStringLiteral("/."))) {
-            const static QString activityService = QStringLiteral("org.kde.ActivityManager");
-            const static QString activityResources = QStringLiteral("/ActivityManager/Resources");
-            const static QString activityResouceInferface = QStringLiteral("org.kde.ActivityManager.Resources");
-
-            QString mimeTypeName = mimeTypeStr;
-            if (mimeTypeName.isEmpty()) {
-                mimeTypeName = QMimeDatabase().mimeTypeForFile(url.path(), QMimeDatabase::MatchExtension).name();
-            }
-
-            const auto urlString = url.toString(QUrl::PreferLocalFile);
-            QDBusMessage message =
-                QDBusMessage::createMethodCall(activityService, activityResources, activityResouceInferface, QStringLiteral("RegisterResourceEvent"));
-            message.setArguments({qApp->desktopFileName(), uint(0) /* WinId */, urlString, uint(0) /* eventType Accessed */});
-            bus.asyncCall(message);
-
-            message = QDBusMessage::createMethodCall(activityService, activityResources, activityResouceInferface, QStringLiteral("RegisterResourceMimetype"));
-            message.setArguments({urlString, mimeTypeName});
-            bus.asyncCall(message);
-
-            message = QDBusMessage::createMethodCall(activityService, activityResources, activityResouceInferface, QStringLiteral("RegisterResourceTitle"));
-            message.setArguments({urlString, url.fileName()});
-            bus.asyncCall(message);
-        }
-    }
-#endif
-
-    QAction *action = new QAction(title, selectableActionGroup());
-    addAction(action, url, tmpName, QMimeType());
+    d->m_model->addUrl(url, name, mimeType);
 }
 
 void KRecentFilesAction::addAction(QAction *action, const QUrl &url, const QString &name, const QMimeType &mimeType)
 {
     Q_D(KRecentFilesAction);
-    menu()->insertAction(menu()->actions().value(0), action);
-    d->m_recentActions.push_back({action, url, name, mimeType});
+
+    // If the caller hands back an action we already manage for this URL,
+    // adding the URL may move its row (removing it first).
+    const auto it = d->m_urlForAction.constFind(action);
+    if (it != d->m_urlForAction.cend() && it.value() == url) {
+        d->m_reusedAction = action;
+    }
+
+    d->m_model->addUrl(url, name, mimeType.name());
+    d->m_reusedAction = nullptr;
+
+    d->replaceAction(url, action);
 }
 
 QAction *KRecentFilesAction::removeAction(QAction *action)
 {
     Q_D(KRecentFilesAction);
-    auto it = d->findByAction(action);
-    Q_ASSERT(it != d->m_recentActions.cend());
-    d->m_recentActions.erase(it);
-    return KSelectAction::removeAction(action);
+    const auto it = d->m_urlForAction.constFind(action);
+    if (it == d->m_urlForAction.cend()) {
+        return KSelectAction::removeAction(action);
+    }
+
+    const QUrl url = it.value();
+    const int row = d->m_recentActions.indexOf(action);
+    Q_ASSERT(row >= 0);
+
+    // Detach the action and leave a placeholder behind, so the model's
+    // rowsRemoved signal does not delete an action returned to the caller.
+    KSelectAction::removeAction(action);
+    d->m_recentActions[row] = nullptr;
+    d->m_urlForAction.remove(action);
+    d->m_customActions.remove(url);
+    d->m_model->removeUrl(url);
+    return action;
 }
 
 void KRecentFilesAction::removeUrl(const QUrl &url)
 {
     Q_D(KRecentFilesAction);
-
-    auto it = d->findByUrl(url);
-
-    if (it != d->m_recentActions.cend()) {
-        d->removeAction(it);
-    };
+    d->m_model->removeUrl(url);
 }
 
 QList<QUrl> KRecentFilesAction::urls() const
 {
     Q_D(const KRecentFilesAction);
-
-    QList<QUrl> list;
-    list.reserve(d->m_recentActions.size());
-
-    using Info = KRecentFilesActionPrivate::RecentActionInfo;
-    // Reverse order to match how the actions appear in the menu
-    std::transform(d->m_recentActions.crbegin(), d->m_recentActions.crend(), std::back_inserter(list), [](const Info &info) {
-        return info.url;
-    });
-
-    return list;
+    return d->m_model->urls();
 }
 
 void KRecentFilesAction::clear()
 {
-    clearEntries();
+    Q_D(KRecentFilesAction);
+    d->m_model->clear();
     Q_EMIT recentListCleared();
 }
 
-void KRecentFilesAction::clearEntries()
+void KRecentFilesAction::loadEntries(const KConfigGroup &config)
 {
     Q_D(KRecentFilesAction);
-    KSelectAction::clear();
-    d->m_recentActions.clear();
-    d->m_noEntriesAction->setVisible(true);
-    d->clearSeparator->setVisible(false);
-    d->clearAction->setVisible(false);
-    setEnabled(false);
+    d->m_model->loadEntries(config);
 }
 
-void KRecentFilesAction::loadEntries(const KConfigGroup &_config)
+void KRecentFilesAction::saveEntries(const KConfigGroup &config)
 {
-    Q_D(KRecentFilesAction);
-    clearEntries();
-
-    QString value;
-    QString nameValue;
-    QString title;
-    QUrl url;
-
-    KConfigGroup cg = _config;
-    // "<default>" means the group was constructed with an empty name
-    if (cg.name() == QLatin1String("<default>")) {
-        cg = KConfigGroup(cg.config(), QStringLiteral("RecentFiles"));
-    }
-
-    std::byte memory[sizeof(QUrl) * 32];
-    std::pmr::monotonic_buffer_resource resource(memory, sizeof(memory));
-    std::pmr::set<QUrl> seenUrls(&resource);
-
-    bool thereAreEntries = false;
-    // read file list
-    for (int i = 1; i <= d->m_maxItems; i++) {
-        char key[128]{};
-        std::snprintf(key, sizeof key, "File%d", i);
-        value = cg.readPathEntry(key, QString());
-        if (value.isEmpty()) {
-            continue;
-        }
-        url = QUrl::fromUserInput(value);
-
-        auto [it, isNewUrl] = seenUrls.insert(url);
-        // Don't restore if this url has already been restored (e.g. broken config)
-        if (!isNewUrl) {
-            continue;
-        }
-
-#ifdef Q_OS_WIN
-        // convert to backslashes
-        if (url.isLocalFile()) {
-            value = QDir::toNativeSeparators(value);
-        }
-#endif
-
-        char nameKey[128]{};
-        std::snprintf(nameKey, sizeof nameKey, "Name%d", i);
-        nameValue = cg.readPathEntry(nameKey, url.fileName());
-        title = titleWithSensibleWidth(nameValue, KShell::tildeCollapse(value));
-        if (!value.isNull()) {
-            thereAreEntries = true;
-            addAction(new QAction(title, selectableActionGroup()), url, nameValue);
-        }
-    }
-    if (thereAreEntries) {
-        d->m_noEntriesAction->setVisible(false);
-        d->clearSeparator->setVisible(true);
-        d->clearAction->setVisible(true);
-        setEnabled(true);
-    }
-}
-
-void KRecentFilesAction::saveEntries(const KConfigGroup &_cg)
-{
-    Q_D(KRecentFilesAction);
-
-    KConfigGroup cg = _cg;
-    // "<default>" means the group was constructed with an empty name
-    if (cg.name() == QLatin1String("<default>")) {
-        cg = KConfigGroup(cg.config(), QStringLiteral("RecentFiles"));
-    }
-
-    cg.deleteGroup();
-
-    // write file list
-    int i = 1;
-    for (const auto &[action, url, shortName, _] : d->m_recentActions) {
-        char key[128]{};
-        std::snprintf(key, sizeof key, "File%d", i);
-        cg.writePathEntry(key, url.toDisplayString(QUrl::PreferLocalFile));
-
-        char nameKey[128]{};
-        std::snprintf(nameKey, sizeof nameKey, "Name%d", i);
-        cg.writePathEntry(nameKey, shortName);
-
-        ++i;
-    }
+    Q_D(const KRecentFilesAction);
+    d->m_model->saveEntries(config);
 }
 
 #include "moc_krecentfilesaction.cpp"

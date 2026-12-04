@@ -23,6 +23,7 @@
 #include <QMimeType>
 
 class KConfigGroup;
+class KRecentFilesModel;
 class KRecentFilesActionPrivate;
 
 /*!
@@ -81,6 +82,16 @@ public:
     KRecentFilesAction(const QIcon &icon, const QString &text, QObject *parent);
 
     ~KRecentFilesAction() override;
+
+    /*!
+     * Returns the underlying KRecentFilesModel
+     *
+     * This can be used to for example show the recent files as
+     * a list on an application's welcome screen.
+     *
+     * \since 6.34
+     */
+    KRecentFilesModel *model() const;
 
     /*!
      * Adds \a action to the list of URLs, with \a url and title \a name.
@@ -189,8 +200,6 @@ Q_SIGNALS:
     void recentListCleared();
 
 private:
-    // Internal
-    KCONFIGWIDGETS_NO_EXPORT void clearEntries();
     // Don't warn about the virtual overload. As the comment of the other
     // addAction() says, addAction( QAction* ) should not be used.
     using KSelectAction::addAction;
