@@ -22,6 +22,10 @@ namespace KColorSchemeMenu
  * All actions are in an action group and when one of the actions is triggered the scheme
  * referenced by this action is activated.
  *
+ * Scheme names that contain a slash are shown under a submenu for the group prefix
+ * (e.g. "Persona/Tomboy (Light)" → submenu "Persona", action "Tomboy (Light)").
+ * Entries are sorted by the scheme Name= value by default.
+ *
  * @since 5.107
  */
 KCONFIGWIDGETS_EXPORT KActionMenu *createMenu(KColorSchemeManager *manager, QObject *parent = nullptr);
