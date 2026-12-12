@@ -3,13 +3,14 @@
 # Toplica Tanaskovic <toptan@kde.org.yu>, 2003, 2004, 2005.
 # Chusslove Illich <caslav.ilic@gmx.net>, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017.
 # Dalibor Djuric <daliborddjuric@gmail.com>, 2009, 2010, 2011.
+# Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: kconfigwidgets5\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2025-11-17 09:00+0000\n"
-"PO-Revision-Date: 2017-09-28 17:57+0200\n"
-"Last-Translator: Chusslove Illich <caslav.ilic@gmx.net>\n"
+"PO-Revision-Date: 2026-10-06 08:03+0200\n"
+"Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
@@ -25,12 +26,12 @@ msgstr ""
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
-msgstr "Топлица Танасковић,Часлав Илић"
+msgstr "Топлица Танасковић,Часлав Илић,Немања Хиршл"
 
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
-msgstr "toptan@kde.org.yu,caslav.ilic@gmx.net"
+msgstr "toptan@kde.org.yu,caslav.ilic@gmx.net,nemhirsl@gmail.com"
 
 #: kcmodule.cpp:198
 #, kde-format
@@ -57,19 +58,17 @@ msgstr "аутоматски"
 #: kcolorschememenu.cpp:25
 #, kde-format
 msgid "Color Scheme"
-msgstr ""
+msgstr "Шема боја"
 
 #: kcolorschememodel.cpp:71
-#, fuzzy, kde-format
-#| msgctxt "Encodings menu"
-#| msgid "Default"
+#, kde-format
 msgid "Default"
-msgstr "подразумевано"
+msgstr "подразумевани"
 
 #: kcommandbar.cpp:560
 #, kde-format
 msgid "No commands matching the filter"
-msgstr ""
+msgstr "Нема наредби које одговарају филтеру"
 
 #: kconfigdialog.cpp:37
 #, kde-format
@@ -81,27 +80,26 @@ msgstr "Подешавање"
 #, kde-format
 msgctxt "@action:inmenu General purpose menu"
 msgid "&Menu"
-msgstr ""
+msgstr "&Мени"
 
 #: khamburgermenu.cpp:326
-#, fuzzy, kde-format
-#| msgid "Show &Menubar"
+#, kde-format
 msgctxt "@action:inmenu A menu item that advertises and enables the menubar"
 msgid "Show &Menubar with All Actions"
-msgstr "Прикажи траку &менија"
+msgstr "Прикажи траку &менија са свим радњама"
 
 #: khamburgermenu.cpp:352
 #, kde-format
 msgctxt "@action:inmenu A menu text advertising its contents (more features)."
 msgid "More"
-msgstr ""
+msgstr "Више"
 
 #: khamburgermenu.cpp:353
 #, kde-format
 msgctxt ""
 "@action:inmenu A section heading advertising the contents of the menu bar"
 msgid "More Actions"
-msgstr ""
+msgstr "Више радњи"
 
 #: krecentfilesaction.cpp:71
 #, kde-format
@@ -309,10 +307,8 @@ msgid "&Replace..."
 msgstr "&Замени..."
 
 #: kstandardaction_p.h:58
-#, fuzzy
-#| msgid "&Actual Size"
 msgid "Zoom to &Actual Size"
-msgstr "&Стварна величина"
+msgstr "Увеличај на &стварну величину"
 
 #: kstandardaction_p.h:58
 msgid "View document at its actual size"
@@ -360,13 +356,11 @@ msgstr "Изабери степен увеличања"
 
 #: kstandardaction_p.h:65
 msgid "&Refresh"
-msgstr ""
+msgstr "&Освежи"
 
 #: kstandardaction_p.h:65
-#, fuzzy
-#| msgid "Redisplay document"
 msgid "Refresh document"
-msgstr "Поново прикажи документ"
+msgstr "Освежи документ"
 
 #: kstandardaction_p.h:67
 msgid "&Up"
@@ -552,10 +546,8 @@ msgid "&Donate"
 msgstr "&Донација"
 
 #: kstandardaction_p.h:115
-#, fuzzy
-#| msgid "Open &Recent"
 msgid "Open &Menu"
-msgstr "Отвори &недавни"
+msgstr "Отвори &мени"
 
 #: ktipdialog.cpp:222
 #, kde-format
@@ -586,6 +578,3 @@ msgstr "&Претходни"
 msgctxt "@action:button Goes to next tip, opposite to previous"
 msgid "&Next"
 msgstr "&Следећи"
-
-#~ msgid "Switch Application &Language..."
-#~ msgstr "Промени &језик програма..."
