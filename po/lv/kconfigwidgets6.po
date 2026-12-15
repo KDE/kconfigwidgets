@@ -9,13 +9,14 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Einars Sprugis <einars8@gmail.com>, 2009.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kdelibs4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-09-17 00:40+0000\n"
-"PO-Revision-Date: 2025-01-30 16:08+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-13 10:30+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -40,7 +41,7 @@ msgstr "viesturs.zarins@mi.lu.lv, maris.kde@gmail.com, toms.trasuns@posteo.net"
 #, kde-format
 msgctxt "Encodings menu"
 msgid "Default"
-msgstr "Noklusētais"
+msgstr "Noklusējums"
 
 #: kcodecaction.cpp:70
 #, kde-format
@@ -141,7 +142,7 @@ msgstr "Izveidot jaunu dokumentu"
 
 #: kstandardaction_p.h:64
 msgid "&Open…"
-msgstr "&Atvērt..."
+msgstr "&Atvērt…"
 
 #: kstandardaction_p.h:64
 msgid "Open an existing document"
@@ -149,7 +150,7 @@ msgstr "Atvērt pastāvošu dokumentu"
 
 #: kstandardaction_p.h:65
 msgid "Open &Recent"
-msgstr "Atvērt &nesenu"
+msgstr "Atvērt &neseno"
 
 #: kstandardaction_p.h:65
 msgid "Open a document which was recently opened"
@@ -165,7 +166,7 @@ msgstr "Saglabāt dokumentu"
 
 #: kstandardaction_p.h:67
 msgid "Save &As…"
-msgstr "Saglabāt &kā..."
+msgstr "Saglabāt &kā…"
 
 #: kstandardaction_p.h:67
 msgid "Save document under a new name"
@@ -173,15 +174,15 @@ msgstr "Saglabāt dokumentu ar jaunu nosaukumu"
 
 #: kstandardaction_p.h:68
 msgid "Re&vert"
-msgstr "At&statīt"
+msgstr "At&griezt"
 
 #: kstandardaction_p.h:68
 msgid "Revert unsaved changes made to document"
-msgstr "Atstatīt dokumentā izdarītās nesaglabātās izmaiņas"
+msgstr "Atmest nesaglabātās izmaiņas dokumentā"
 
 #: kstandardaction_p.h:69
 msgid "&Close"
-msgstr "&Aizvērt"
+msgstr "Ai&zvērt"
 
 #: kstandardaction_p.h:69
 msgid "Close document"
@@ -189,7 +190,7 @@ msgstr "Aizvērt dokumentu"
 
 #: kstandardaction_p.h:70
 msgid "&Print…"
-msgstr "&Drukāt..."
+msgstr "&Drukāt…"
 
 #: kstandardaction_p.h:70
 msgid "Print document"
@@ -205,7 +206,7 @@ msgstr "Rādīt dokumenta drukas priekšskatījumu"
 
 #: kstandardaction_p.h:72
 msgid "&Mail…"
-msgstr "Sūtīt &pa pastu..."
+msgstr "N&osūtīt pa pastu…"
 
 #: kstandardaction_p.h:72
 msgid "Send document by mail"
@@ -229,11 +230,11 @@ msgstr "Atsaukt pēdējo darbību"
 
 #: kstandardaction_p.h:76
 msgid "Re&do"
-msgstr "Atat&saukt"
+msgstr "Atkā&rtot"
 
 #: kstandardaction_p.h:76
 msgid "Redo last undone action"
-msgstr "Atkārtoti veikt pēdējo atsaukto darbību"
+msgstr "Atkārtot pēdējo atsaukto darbību"
 
 #: kstandardaction_p.h:77
 msgid "Cu&t"
@@ -241,7 +242,7 @@ msgstr "Izgriez&t"
 
 #: kstandardaction_p.h:77
 msgid "Cut selection to clipboard"
-msgstr "Izgriezt un ievietot starpliktuvē atlasi"
+msgstr "Izgriezt atlasi un ievietot starpliktuvē"
 
 #: kstandardaction_p.h:78
 msgid "&Copy"
@@ -269,11 +270,11 @@ msgstr "Atlasīt &visu"
 
 #: kstandardaction_p.h:82
 msgid "Dese&lect"
-msgstr "&Noņemt atlasi"
+msgstr "Noņemt at&lasi"
 
 #: kstandardaction_p.h:83
 msgid "&Find…"
-msgstr "&Meklēt..."
+msgstr "&Meklēt…"
 
 #: kstandardaction_p.h:84
 msgid "Find &Next"
@@ -281,19 +282,19 @@ msgstr "Meklēt &nākamo"
 
 #: kstandardaction_p.h:85
 msgid "Find Pre&vious"
-msgstr "Meklēt &iepriekšējo"
+msgstr "Meklēt ie&priekšējo"
 
 #: kstandardaction_p.h:86
 msgid "&Replace…"
-msgstr "&Aizvietot..."
+msgstr "Aiz&stāt…"
 
 #: kstandardaction_p.h:88
 msgid "Zoom to &Actual Size"
-msgstr "&Faktiskais Izmērs"
+msgstr "&Faktiskais izmērs"
 
 #: kstandardaction_p.h:88
 msgid "View document at its actual size"
-msgstr "Aplūkot dokumentu tā patiesajā izmērā"
+msgstr "Skatīt dokumentu tā faktiskajā izmērā"
 
 #: kstandardaction_p.h:89
 msgid "&Fit to Page"
@@ -309,7 +310,7 @@ msgstr "Ietilpināt lapu &platumā"
 
 #: kstandardaction_p.h:90
 msgid "Zoom to fit page width in window"
-msgstr "Tuvināt tā, lai lapas platums ir loga platumā"
+msgstr "Tuvināt, lai logā ietilpinātu lapas platumu"
 
 #: kstandardaction_p.h:91
 msgid "Fit to Page &Height"
@@ -317,27 +318,27 @@ msgstr "Ietilpināt lapu &augstumā"
 
 #: kstandardaction_p.h:91
 msgid "Zoom to fit page height in window"
-msgstr "Tuvināt tā, lai lapas augstums ietilpst logā"
+msgstr "Tuvināt, lai logā ietilpinātu lapas augstumu"
 
 #: kstandardaction_p.h:92
 msgid "Zoom &In"
-msgstr "Pa&lielināt"
+msgstr "&Tuvināt"
 
 #: kstandardaction_p.h:93
 msgid "Zoom &Out"
-msgstr "Sa&mazināt"
+msgstr "Tā&lināt"
 
 #: kstandardaction_p.h:94
 msgid "&Zoom…"
-msgstr "&Tuvināt..."
+msgstr "Tālu&mmaiņa…"
 
 #: kstandardaction_p.h:94
 msgid "Select zoom level"
-msgstr "Izvēlēties tuvinājuma līmeni"
+msgstr "Atlasīt tālummaiņas līmeni"
 
 #: kstandardaction_p.h:95
 msgid "&Refresh"
-msgstr "Pār&lādēt"
+msgstr "Pā&rlādēt"
 
 #: kstandardaction_p.h:95
 msgid "Refresh document"
@@ -345,7 +346,7 @@ msgstr "Pārlādēt dokumentu"
 
 #: kstandardaction_p.h:97
 msgid "&Up"
-msgstr "Augš&up"
+msgstr "Au&gšup"
 
 #: kstandardaction_p.h:97
 msgid "Go up"
@@ -353,7 +354,7 @@ msgstr "Iet uz augšu"
 
 #: kstandardaction_p.h:102
 msgid "&Previous Page"
-msgstr "&Iepriekšējā lapa"
+msgstr "I&epriekšējā lapa"
 
 #: kstandardaction_p.h:102
 msgid "Go to previous page"
@@ -365,19 +366,19 @@ msgstr "&Nākamā lapa"
 
 #: kstandardaction_p.h:103
 msgid "Go to next page"
-msgstr "Iet uz nākošo lapu"
+msgstr "Iet uz nākamo lapu"
 
 #: kstandardaction_p.h:104
 msgid "&Go To…"
-msgstr "&Iet uz..."
+msgstr "&Iet uz…"
 
 #: kstandardaction_p.h:105
 msgid "&Go to Page…"
-msgstr "&Iet uz lapu..."
+msgstr "Iet uz &lapu…"
 
 #: kstandardaction_p.h:106
 msgid "&Go to Line…"
-msgstr "&Iet uz rindu..."
+msgstr "Iet uz &rindu…"
 
 #: kstandardaction_p.h:107
 msgid "&First Page"
@@ -389,7 +390,7 @@ msgstr "Iet uz pirmo lapu"
 
 #: kstandardaction_p.h:108
 msgid "&Last Page"
-msgstr "&Pēdējā lapa"
+msgstr "Pē&dējā lapa"
 
 #: kstandardaction_p.h:108
 msgid "Go to last page"
@@ -405,7 +406,7 @@ msgstr "Iet atpakaļ dokumentā"
 
 #: kstandardaction_p.h:110
 msgid "&Forward"
-msgstr "Uz &priekšu"
+msgstr "&Uz priekšu"
 
 #: kstandardaction_p.h:110
 msgid "Go forward in document"
@@ -413,15 +414,15 @@ msgstr "Iet uz priekšu dokumentā"
 
 #: kstandardaction_p.h:112
 msgid "&Add Bookmark"
-msgstr "Pievienot &grāmatzīmi"
+msgstr "&Pievienot grāmatzīmi"
 
 #: kstandardaction_p.h:113
 msgid "&Edit Bookmarks…"
-msgstr "&Rediģēt grāmatzīmes..."
+msgstr "&Rediģēt grāmatzīmes…"
 
 #: kstandardaction_p.h:115
 msgid "&Spelling…"
-msgstr "&Pareizrakstība..."
+msgstr "&Pareizrakstība…"
 
 #: kstandardaction_p.h:115
 msgid "Check spelling in document"
@@ -437,7 +438,7 @@ msgstr "Rādīt vai slēpt izvēļņu joslu"
 
 #: kstandardaction_p.h:118
 msgid "Show &Toolbar"
-msgstr "&Rādīt rīkjoslu"
+msgstr "Rādīt &rīkjoslu"
 
 #: kstandardaction_p.h:118
 msgid "Show or hide toolbar"
@@ -453,24 +454,24 @@ msgstr "Rādīt vai slēpt statusa joslu"
 
 #: kstandardaction_p.h:120
 msgid "F&ull Screen Mode"
-msgstr "Pilnekrāna &režīms"
+msgstr "Pi&lnekrāna režīms"
 
 #: kstandardaction_p.h:121
 msgid "Configure Keyboard S&hortcuts…"
-msgstr "&Konfigurēt tastatūras saīsnes..."
+msgstr "Konfigurēt &tastatūras saīsnes…"
 
 #: kstandardaction_p.h:122
 #, kde-format
 msgid "&Configure %1…"
-msgstr "&Konfigurēt %1..."
+msgstr "&Konfigurēt „%1“…"
 
 #: kstandardaction_p.h:123
 msgid "Configure Tool&bars…"
-msgstr "Konfigurēt rīk&joslas..."
+msgstr "Konfigurēt rīk&joslas…"
 
 #: kstandardaction_p.h:124
 msgid "Configure &Notifications…"
-msgstr "Konfigurēt &paziņojumus..."
+msgstr "Konfigurēt &paziņojumus…"
 
 #: kstandardaction_p.h:128
 #, kde-format
@@ -483,11 +484,11 @@ msgstr "Kas &tas ir?"
 
 #: kstandardaction_p.h:130
 msgid "&Report Bug…"
-msgstr "&Ziņot par kļūdu..."
+msgstr "&Ziņot par kļūdu…"
 
 #: kstandardaction_p.h:131
 msgid "Configure &Language…"
-msgstr "Konfigurēt va&lodu..."
+msgstr "Konfigurēt &valodu…"
 
 #: kstandardaction_p.h:132
 #, kde-format
@@ -500,15 +501,15 @@ msgstr "Par &KDE"
 
 #: kstandardaction_p.h:134
 msgid "&Delete"
-msgstr "&Dzēst"
+msgstr "Dzēs&t"
 
 #: kstandardaction_p.h:135
 msgid "&Rename…"
-msgstr "Pā&rdēvēt..."
+msgstr "Pā&rdēvēt…"
 
 #: kstandardaction_p.h:136
 msgid "&Move to Trash"
-msgstr "Pārvietot uz &atkritni"
+msgstr "Pārvietot &uz atkritni"
 
 #: kstandardaction_p.h:137
 msgid "&Donate"
@@ -526,7 +527,7 @@ msgstr "Programmas stils"
 #: kstylemanager.cpp:84
 #, kde-format
 msgid "Default"
-msgstr "Noklusētais"
+msgstr "Noklusējums"
 
 #~ msgid "Show Menubar<p>Shows the menubar again after it has been hidden</p>"
 #~ msgstr "Rādīt izvēļņu joslu<p>Parāda izvēļņu joslu, ja tā ir noslēpta</p>"
