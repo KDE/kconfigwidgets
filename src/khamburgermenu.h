@@ -12,6 +12,7 @@
 
 #include <QWidgetAction>
 
+#include <QList>
 #include <memory>
 
 class KHamburgerMenuPrivate;
@@ -81,7 +82,9 @@ class QMenuBar;
  *    which containers KHamburgerMenu should watch for redundancy use
  *    hideActionsOf(QWidget *) and showActionsOf(QWidget *).
  *    When a KHamburgerMenu is added to a widget, hideActionsOf(that widget)
- *    will automatically be called.
+ *    will automatically be called. If the same functionality is represented by
+ *    different QAction instances in different places, use
+ *    addEquivalentActions(QList<QAction *>).
  *
  * 2. Do not worry about adding all actions the application has to offer.
  *    The KHamburgerMenu will automatically have a section advertising excluded
@@ -200,6 +203,23 @@ public:
      * \a hideActionsOf()
      */
     void showActionsOf(QWidget *widget);
+
+    /*!
+     * Declares all \a actions to be interchangeable.
+     * If any of them is already known to the user - because it is visible on a widget
+     * registered via hideActionsOf(), because it belongs to a registered QMenu or because
+     * it is already contained in the KHamburgerMenu - the other ones are treated as known
+     * as well and will not be added to KHamburgerMenu::menu() or the menu bar
+     * advertisement sub-menu.
+     *
+     * Null actions and duplicates are ignored. If fewer than two distinct actions are
+     * given, this method does nothing.
+     *
+     * \a actions The list of mutually equivalent actions.
+     *
+     * \since 6.34
+     */
+    void declareEquivalentActions(const QList<QAction *> &actions);
 
 Q_SIGNALS:
     /*!

@@ -41,6 +41,12 @@ private Q_SLOTS:
     void menuContentsTest();
 
     /*!
+     * Tests that actions declared equivalent via declareEquivalentActions() are treated
+     * as known whenever another action of the same equivalence class is known.
+     */
+    void equivalentActionsTest();
+
+    /*!
      * For accessibility we want the shortcut of KHamburgerMenu to always open a menu.
      */
     void openMenuByShortcutTest();
@@ -241,6 +247,83 @@ void KHamburgerMenuTest::menuContentsTest()
     hamburgerToolButton->menu()->actions().last()->menu()->aboutToShow();
     QCOMPARE(hamburgerToolButton->menu()->actions().last()->menu()->actions().count(),
              3); // The "More" menu also known as the "menuBarAdvertisementMenu" contains the "Show Menubar"-action, a section header and an "Edit" action.
+}
+
+void KHamburgerMenuTest::equivalentActionsTest()
+{
+    KHamburgerMenu *hamburgerMenuAction = new KHamburgerMenu(m_mainWindow.get());
+    m_toolBar->addAction(hamburgerMenuAction);
+    QToolButton *hamburgerToolButton = qobject_cast<QToolButton *>(m_toolBar->widgetForAction(hamburgerMenuAction));
+    QVERIFY(hamburgerToolButton);
+
+    m_menuBar->hide();
+    hamburgerMenuAction->setMenuBar(m_menuBar);
+    hamburgerMenuAction->hideActionsOf(m_toolBar);
+
+    QAction *toolbarAction = new QAction(QStringLiteral("Toolbar search"), m_mainWindow.get());
+    m_toolBar->addAction(toolbarAction);
+    QAction *menuBarAction = new QAction(QStringLiteral("Menu bar search"), m_mainWindow.get());
+    m_menuBarFileMenu->addAction(menuBarAction);
+
+    QAction *hamburgerMenuEquivalent = new QAction(QStringLiteral("Hamburger search"), m_mainWindow.get());
+    QAction *unrelatedAction = new QAction(QStringLiteral("Unrelated"), m_mainWindow.get());
+    QMenu *hamburgerMenuMenu = new QMenu(m_mainWindow.get());
+    hamburgerMenuMenu->addAction(hamburgerMenuEquivalent);
+    hamburgerMenuMenu->addAction(unrelatedAction);
+    hamburgerMenuAction->setMenu(hamburgerMenuMenu);
+
+    hamburgerMenuAction->declareEquivalentActions({toolbarAction, menuBarAction, hamburgerMenuEquivalent});
+
+    auto findFirstMenuAction = [](QMenu *menu) -> QAction * {
+        for (QAction *action : menu->actions()) {
+            if (action->menu()) {
+                return action;
+            }
+        }
+        return nullptr;
+    };
+
+    // While toolbarAction is visible, transitively equivalent actions are treated as known
+    // and hidden from both the main menu and the menu bar advertisement sub-menu.
+    openAndCloseToolButton(hamburgerToolButton);
+    QVERIFY(hamburgerToolButton->menu());
+    QVERIFY(hamburgerToolButton->menu()->actions().contains(unrelatedAction));
+    QVERIFY(!hamburgerToolButton->menu()->actions().contains(hamburgerMenuEquivalent));
+
+    QMenu *moreMenu = hamburgerToolButton->menu()->actions().last()->menu();
+    QVERIFY(moreMenu);
+    moreMenu->aboutToShow();
+    QAction *fileMenuActionCopy = findFirstMenuAction(moreMenu);
+    QVERIFY(fileMenuActionCopy);
+    QVERIFY(!fileMenuActionCopy->menu()->actions().contains(menuBarAction));
+
+    // Hide the toolbar so toolbarAction is no longer visible. The hamburgerMenuEquivalent
+    // action is added to the main menu and is therefore known, so its equivalent
+    // menuBarAction stays hidden from the advertisement sub-menu.
+    m_toolBar->hide();
+    hamburgerMenuAction->trigger();
+    QTRY_VERIFY(hamburgerToolButton->menu()->isVisible());
+    QVERIFY(hamburgerToolButton->menu()->actions().contains(hamburgerMenuEquivalent));
+    moreMenu = hamburgerToolButton->menu()->actions().last()->menu();
+    QVERIFY(moreMenu);
+    moreMenu->aboutToShow();
+    fileMenuActionCopy = findFirstMenuAction(moreMenu);
+    QVERIFY(fileMenuActionCopy);
+    QVERIFY(!fileMenuActionCopy->menu()->actions().contains(menuBarAction));
+    hamburgerToolButton->menu()->close();
+    QTRY_VERIFY(!hamburgerToolButton->menu()->isVisible());
+
+    // Without any known equivalent, menuBarAction is advertised again.
+    hamburgerMenuMenu->removeAction(hamburgerMenuEquivalent);
+    hamburgerMenuAction->trigger();
+    QTRY_VERIFY(hamburgerToolButton->menu()->isVisible());
+    moreMenu = hamburgerToolButton->menu()->actions().last()->menu();
+    QVERIFY(moreMenu);
+    moreMenu->aboutToShow();
+    fileMenuActionCopy = findFirstMenuAction(moreMenu);
+    QVERIFY(fileMenuActionCopy);
+    QVERIFY(fileMenuActionCopy->menu()->actions().contains(menuBarAction));
+    hamburgerToolButton->menu()->close();
 }
 
 void KHamburgerMenuTest::openMenuByShortcutTest()

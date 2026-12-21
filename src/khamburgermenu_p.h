@@ -12,6 +12,7 @@
 
 #include <QWidgetAction>
 
+#include <QList>
 #include <QPointer>
 #include <QScopedPointer>
 
@@ -61,6 +62,15 @@ public:
 
     /*! @see KHamburgerMenu::showActionsOf() */
     void showActionsOf(QWidget *widget);
+
+    /*! @see KHamburgerMenu::declareEquivalentActions() */
+    void declareEquivalentActions(const QList<QAction *> &actions);
+
+    /*!
+     * Adds all actions equivalent to an action in @p actions to @p actions.
+     * @see KHamburgerMenu::declareEquivalentActions()
+     */
+    void insertEquivalentActions(std::unordered_set<const QAction *> &actions) const;
 
     /*! @see KHamburgerMenu::createWidget() */
     QWidget *createWidget(QWidget *parent);
@@ -150,6 +160,8 @@ protected:
     std::unique_ptr<QMenu> m_menuBarAdvertisementMenu;
     /*! @see KHamburgerMenu::hideActionsOf() */
     std::forward_list<QPointer<const QWidget>> m_widgetsWithActionsToBeHidden;
+    /*! @see KHamburgerMenu::declareEquivalentActions() */
+    std::forward_list<QList<QPointer<QAction>>> m_equivalentActions;
     /*! The menu that was used as a base when newMenu() was last called. With this we
      * make sure to reset the m_actualMenu if the q->menu() has been changed or replaced. */
     QPointer<QMenu> m_lastUsedMenu;

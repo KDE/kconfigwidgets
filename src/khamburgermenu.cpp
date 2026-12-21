@@ -21,6 +21,7 @@
 #include <algorithm>
 #include <forward_list>
 #include <unordered_set>
+#include <utility>
 
 KHamburgerMenu::KHamburgerMenu(QObject *parent)
     : QWidgetAction{parent}
@@ -170,6 +171,49 @@ void KHamburgerMenu::showActionsOf(QWidget *widget)
     d->showActionsOf(widget);
 }
 
+void KHamburgerMenu::declareEquivalentActions(const QList<QAction *> &actions)
+{
+    Q_D(KHamburgerMenu);
+    d->declareEquivalentActions(actions);
+}
+
+void KHamburgerMenuPrivate::declareEquivalentActions(const QList<QAction *> &actions)
+{
+    QList<QPointer<QAction>> equivalentActions;
+    equivalentActions.reserve(actions.size());
+    for (QAction *action : actions) {
+        if (action && !equivalentActions.contains(action)) {
+            equivalentActions.append(action);
+        }
+    }
+    if (equivalentActions.size() < 2) {
+        return;
+    }
+    m_equivalentActions.emplace_front(std::move(equivalentActions));
+    notifyMenuResetNeeded();
+}
+
+void KHamburgerMenuPrivate::insertEquivalentActions(std::unordered_set<const QAction *> &actions) const
+{
+    bool expanded = true;
+    while (expanded) {
+        expanded = false;
+        for (const auto &equivalentActions : m_equivalentActions) {
+            const auto knownAction = std::find_if(equivalentActions.cbegin(), equivalentActions.cend(), [&actions](const QPointer<QAction> &action) {
+                return action && actions.count(action) > 0;
+            });
+            if (knownAction == equivalentActions.cend()) {
+                continue;
+            }
+            for (const QPointer<QAction> &action : equivalentActions) {
+                if (action && actions.insert(action).second) {
+                    expanded = true;
+                }
+            }
+        }
+    }
+}
+
 void KHamburgerMenuPrivate::showActionsOf(QWidget *widget)
 {
     m_widgetsWithActionsToBeHidden.remove(widget);
@@ -221,6 +265,8 @@ QAction *KHamburgerMenuPrivate::actionWithExclusivesFrom(QAction *from, QWidget 
         return nullptr; // The action is non-exclusive/already visible elsewhere.
     }
     if (!from->menu() || from->menu()->isEmpty()) {
+        nonExclusives.insert(from);
+        insertEquivalentActions(nonExclusives);
         return from; // The action is exclusive and doesn't have a menu.
     }
     std::unique_ptr<QAction> menuActionWithExclusives(new QAction(from->icon(), from->text(), parent));
@@ -285,12 +331,14 @@ std::unique_ptr<QMenu> KHamburgerMenuPrivate::newMenu()
             }
         }
     }
+    insertEquivalentActions(visibleActions);
     // Populate the menu
     const auto menuActions = q->menu()->actions();
     for (QAction *action : menuActions) {
         if (visibleActions.count(action) == 0) {
             menu->addAction(action);
             visibleActions.insert(action);
+            insertEquivalentActions(visibleActions);
         }
     }
     // Add the last two menu actions
@@ -310,6 +358,7 @@ std::unique_ptr<QMenu> KHamburgerMenuPrivate::newMenu()
         });
         menu->addAction(m_menuBar->actions().last()); // add "Help" menu
         visibleActions.insert(m_menuBar->actions().last());
+        insertEquivalentActions(visibleActions);
         if (m_advertiseMenuBar) {
             menu->addSeparator();
             m_menuBarAdvertisementMenu = newMenuBarAdvertisementMenu(visibleActions);
@@ -337,6 +386,7 @@ std::unique_ptr<QMenu> KHamburgerMenuPrivate::newMenuBarAdvertisementMenu(std::u
     if (m_showMenuBarAction) {
         advertiseMenuBarMenu->addAction(m_showMenuBarAction);
         visibleActions.insert(m_showMenuBarAction);
+        insertEquivalentActions(visibleActions);
     }
     QAction *section = advertiseMenuBarMenu->addSeparator();
 
