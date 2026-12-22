@@ -8,6 +8,7 @@
 #include "kstandardactiontest.h"
 
 #include <QAction>
+#include <QDir>
 #include <QStandardPaths>
 #include <QTest>
 
@@ -16,6 +17,7 @@
 void tst_KStandardAction::initTestCase()
 {
     QStandardPaths::setTestModeEnabled(true);
+    QVERIFY(QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation)));
 }
 
 void tst_KStandardAction::shortcutForActionId()
