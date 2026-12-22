@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdelibs4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-17 00:40+0000\n"
+"POT-Creation-Date: 2026-12-22 00:57+0000\n"
 "PO-Revision-Date: 2026-08-09 10:29+0200\n"
 "Last-Translator: Igor Dobrača <igor.dobraca@gmail.com>\n"
 "Language-Team: Croatian <kde-croatia-list@lists.sourceforge.net>\n"
@@ -68,25 +68,25 @@ msgctxt "@title:window"
 msgid "Configure"
 msgstr "Konfiguracija"
 
-#: khamburgermenu.cpp:125
+#: khamburgermenu.cpp:126
 #, kde-format
 msgctxt "@action:inmenu General purpose menu"
 msgid "&Menu"
 msgstr "&Izbornik"
 
-#: khamburgermenu.cpp:325
+#: khamburgermenu.cpp:374
 #, kde-format
 msgctxt "@action:inmenu A menu item that advertises and enables the menubar"
 msgid "Show &Menubar with All Actions"
 msgstr "Prikaži &traku izbornika sa svim radnjama"
 
-#: khamburgermenu.cpp:351
+#: khamburgermenu.cpp:401
 #, kde-format
 msgctxt "@action:inmenu A menu text advertising its contents (more features)."
 msgid "More"
 msgstr "Više"
 
-#: khamburgermenu.cpp:352
+#: khamburgermenu.cpp:402
 #, kde-format
 msgctxt ""
 "@action:inmenu A section heading advertising the contents of the menu bar"

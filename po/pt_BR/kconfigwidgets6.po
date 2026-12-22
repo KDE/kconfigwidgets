@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kconfigwidgets\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-17 00:40+0000\n"
+"POT-Creation-Date: 2026-12-22 00:57+0000\n"
 "PO-Revision-Date: 2026-03-06 15:58-0300\n"
 "Last-Translator: Guilherme Marçal Silva <guimarcalsilva@gmail.com>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -77,25 +77,25 @@ msgctxt "@title:window"
 msgid "Configure"
 msgstr "Configurar"
 
-#: khamburgermenu.cpp:125
+#: khamburgermenu.cpp:126
 #, kde-format
 msgctxt "@action:inmenu General purpose menu"
 msgid "&Menu"
 msgstr "&Menu"
 
-#: khamburgermenu.cpp:325
+#: khamburgermenu.cpp:374
 #, kde-format
 msgctxt "@action:inmenu A menu item that advertises and enables the menubar"
 msgid "Show &Menubar with All Actions"
 msgstr "&Mostrar barra de menus com todas as ações"
 
-#: khamburgermenu.cpp:351
+#: khamburgermenu.cpp:401
 #, kde-format
 msgctxt "@action:inmenu A menu text advertising its contents (more features)."
 msgid "More"
 msgstr "Mais"
 
-#: khamburgermenu.cpp:352
+#: khamburgermenu.cpp:402
 #, kde-format
 msgctxt ""
 "@action:inmenu A section heading advertising the contents of the menu bar"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdelibs4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-17 00:40+0000\n"
+"POT-Creation-Date: 2026-12-22 00:57+0000\n"
 "PO-Revision-Date: 2009-01-02 17:37+0530\n"
 "Last-Translator: Manoj Kumar Giri <mgiri@redhat.com>\n"
 "Language-Team: Oriya <oriya-it@googlegroups.com>\n"
@@ -68,7 +68,7 @@ msgctxt "@title:window"
 msgid "Configure"
 msgstr "ବିନ୍ଯାସ କରନ୍ତୁ"
 
-#: khamburgermenu.cpp:125
+#: khamburgermenu.cpp:126
 #, fuzzy, kde-format
 #| msgctxt "keyboard-key-name"
 #| msgid "Menu"
@@ -76,21 +76,21 @@ msgctxt "@action:inmenu General purpose menu"
 msgid "&Menu"
 msgstr "ତାଲିକା"
 
-#: khamburgermenu.cpp:325
+#: khamburgermenu.cpp:374
 #, fuzzy, kde-format
 #| msgid "Show all options"
 msgctxt "@action:inmenu A menu item that advertises and enables the menubar"
 msgid "Show &Menubar with All Actions"
 msgstr "ସମସ୍ତ ବିକଳ୍ପଗୁଡିକୁ ଦର୍ଶାନ୍ତୁ"
 
-#: khamburgermenu.cpp:351
+#: khamburgermenu.cpp:401
 #, fuzzy, kde-format
 #| msgid "Choose..."
 msgctxt "@action:inmenu A menu text advertising its contents (more features)."
 msgid "More"
 msgstr "ପସନ୍ଦ କରନ୍ତୁ..."
 
-#: khamburgermenu.cpp:352
+#: khamburgermenu.cpp:402
 #, fuzzy, kde-format
 #| msgid "More Actions"
 msgctxt ""
