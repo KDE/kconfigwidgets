@@ -10,12 +10,12 @@
 
 #include "kconfigdialog.h"
 
+#include "kconfigdialogmanager.h"
+#include "khelpclient.h"
 #include <KAdjustingScrollArea>
 #include <KCoreConfigSkeleton>
 #include <KLocalizedString>
 #include <KPageWidgetModel>
-#include <kconfigdialogmanager.h>
-#include <khelpclient.h>
 
 #include <QDialogButtonBox>
 #include <QIcon>

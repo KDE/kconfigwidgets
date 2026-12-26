@@ -12,11 +12,11 @@
 #include <QList>
 #include <QStringList>
 
+#include "khamburgermenu.h"
+#include "krecentfilesaction.h"
 #include <KStandardShortcut>
 #include <KToggleAction>
 #include <kconfigwidgets_export.h>
-#include <khamburgermenu.h>
-#include <krecentfilesaction.h>
 #include <ktogglefullscreenaction.h>
 
 #include <optional>
