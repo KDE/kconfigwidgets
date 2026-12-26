@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: kdelibs4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-22 00:57+0000\n"
-"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -24,8 +24,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Launchpad-Export-Date: 2007-11-22 17:44+0000\n"
 "X-Generator: Lokalize 24.12.1\n"
+"X-Launchpad-Export-Date: 2007-11-22 17:44+0000\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -218,7 +218,7 @@ msgstr "&Iziet"
 
 #: kstandardaction_p.h:73
 msgid "Quit application"
-msgstr "Iziet no programmas"
+msgstr "Iziet no lietotnes"
 
 #: kstandardaction_p.h:75
 msgid "&Undo"
@@ -522,7 +522,7 @@ msgstr "&Atvērt izvēlni"
 #: kstylemanager.cpp:74
 #, kde-format
 msgid "Application Style"
-msgstr "Programmas stils"
+msgstr "Lietotnes stils"
 
 #: kstylemanager.cpp:84
 #, kde-format
@@ -608,7 +608,6 @@ msgstr "Noklusējums"
 #~ msgstr "&Nākamais"
 
 #, fuzzy
-#~| msgid "Shortcut '%1' for action '%2'\n"
 #~ msgctxt ""
 #~ "@action:inmenu A menu text advertising its contents (more features)."
 #~ msgid "For %1 more action:"
@@ -627,13 +626,10 @@ msgstr "Noklusējums"
 #~ msgstr "bez nosaukuma"
 
 #, fuzzy
-#~| msgid "&Delete"
 #~ msgid "&Delete File"
 #~ msgstr "&Dzēst"
 
 #, fuzzy
-#~| msgid "&Send File"
-#~| msgid_plural "&Send Files"
 #~ msgid "&Rename File"
 #~ msgstr "&Sūtīt failu"
 
@@ -689,7 +685,6 @@ msgstr "Noklusējums"
 #~ "Lūdzu, instalējiet KDEPIM/Kontact pakotni."
 
 #, fuzzy
-#~| msgid "Test"
 #~ msgid "TETest"
 #~ msgstr "Pārbaudīt"
 
@@ -1383,7 +1378,6 @@ msgstr "Noklusējums"
 #~ msgstr "Nepietiekamas atļaujas mērķa mapē."
 
 #, fuzzy
-#~| msgid "Unable to open temporary file."
 #~ msgid "Unable to open temporary file. Error was: %1."
 #~ msgstr "Nevar atvērt pagaidu failu."
 
@@ -3084,8 +3078,6 @@ msgstr "Noklusējums"
 #~ msgstr "Nodrošinātais serviss nav derīgs"
 
 #, fuzzy
-#~| msgid ""
-#~| "The service '%1' provides no library or the Library key is missing in "
 #~ msgid "The service '%1' provides no library or the Library key is missing"
 #~ msgstr ""
 #~ "Serviss '%1' nenodrošina bibliotēku, vai arī nav norādīta Library atslēga "
@@ -3156,31 +3148,26 @@ msgstr "Noklusējums"
 #~ msgstr "Pamanīts divdomīgs īsceļš"
 
 #, fuzzy
-#~| msgid "Exit F&ull Screen Mode"
 #~ msgctxt "@action:inmenu"
 #~ msgid "Exit F&ull Screen Mode"
 #~ msgstr "Iziet no pilnekrāna &režīma"
 
 #, fuzzy
-#~| msgid "Exit Full Screen"
 #~ msgctxt "@action:intoolbar"
 #~ msgid "Exit Full Screen"
 #~ msgstr "Iziet no pilnekrāna režīma"
 
 #, fuzzy
-#~| msgid "Exit F&ull Screen Mode"
 #~ msgctxt "@info:tooltip"
 #~ msgid "Exit full screen mode"
 #~ msgstr "Iziet no pilnekrāna &režīma"
 
 #, fuzzy
-#~| msgid "F&ull Screen Mode"
 #~ msgctxt "@action:inmenu"
 #~ msgid "F&ull Screen Mode"
 #~ msgstr "Pilnekrāna &režīms"
 
 #, fuzzy
-#~| msgid "Full Screen"
 #~ msgctxt "@action:intoolbar"
 #~ msgid "Full Screen"
 #~ msgstr "Pilnekrāna režīms"
@@ -3360,8 +3347,6 @@ msgstr "Noklusējums"
 #~ "%1"
 
 #, fuzzy
-#~| msgctxt "@application/plain"
-#~| msgid "%1"
 #~ msgctxt "@item Contributor name in about dialog."
 #~ msgid "%1"
 #~ msgstr "%1"
@@ -3393,18 +3378,6 @@ msgstr "Noklusējums"
 #~ "versija %1</b></html>"
 
 #, fuzzy
-#~| msgid ""
-#~| "<html><b>KDE</b> is a world-wide network of software engineers, artists, "
-#~| "writers, translators and facilitators who are committed to <a href="
-#~| "\"http://www.gnu.org/philosophy/free-sw.html\">Free Software</a> "
-#~| "development. This community has created hundreds of Free Software "
-#~| "applications as part of the KDE Development Platform and KDE Software "
-#~| "Distribution.<br /><br />KDE is a cooperative enterprise in which no "
-#~| "single entity controls the efforts or products of KDE to the exclusion "
-#~| "of others. Everyone is welcome to join and contribute to KDE, including "
-#~| "you.<br /><br />Visit <a href=\"http://www.kde.org/\">http://www.kde."
-#~| "org</a> for more information about the KDE community and the software we "
-#~| "produce.</html>"
 #~ msgid ""
 #~ "<html><b>KDE</b> is a world-wide network of software engineers, artists, "
 #~ "writers, translators and facilitators who are committed to <a href="
@@ -3428,15 +3401,6 @@ msgstr "Noklusējums"
 #~ "kopienu un mūsu izveidoto programmatūru.</html>"
 
 #, fuzzy
-#~| msgid ""
-#~| "<html>Software can always be improved, and the KDE team is ready to do "
-#~| "so. However, you - the user - must tell us when something does not work "
-#~| "as expected or could be done better.<br /><br />KDE has a bug tracking "
-#~| "system. Visit <a href=\"http://bugs.kde.org/\">http://bugs.kde.org</a> "
-#~| "or use the \"Report Bug...\" dialog from the \"Help\" menu to report "
-#~| "bugs.<br /><br />If you have a suggestion for improvement then you are "
-#~| "welcome to use the bug tracking system to register your wish. Make sure "
-#~| "you use the severity called \"Wishlist\".</html>"
 #~ msgid ""
 #~ "<html>Software can always be improved, and the KDE team is ready to do "
 #~ "so. However, you - the user - must tell us when something does not work "
@@ -3458,16 +3422,6 @@ msgstr "Noklusējums"
 #~ "\"Vēlme\".</html>"
 
 #, fuzzy
-#~| msgid ""
-#~| "<html>You do not have to be a software developer to be a member of the "
-#~| "KDE team. You can join the national teams that translate program "
-#~| "interfaces. You can provide graphics, themes, sounds, and improved "
-#~| "documentation. You decide!<br /><br />Visit <a href=\"http://www.kde.org/"
-#~| "jobs/\">http://www.kde.org/jobs/</a> for information on some projects in "
-#~| "which you can participate.<br /><br />If you need more information or "
-#~| "documentation, then a visit to <a href=\"http://techbase.kde.org/"
-#~| "\">http://techbase.kde.org</a> will provide you with what you need.</"
-#~| "html>"
 #~ msgid ""
 #~ "<html>You do not have to be a software developer to be a member of the "
 #~ "KDE team. You can join the national teams that translate program "
@@ -3488,19 +3442,6 @@ msgstr "Noklusējums"
 #~ "html>"
 
 #, fuzzy
-#~| msgid ""
-#~| "<html>KDE is available free of charge, but costs are incurred and assets "
-#~| "formed in its creation.<br /><br />Thus, the KDE community formed KDE e."
-#~| "V., a non-profit organization legally founded in Tuebingen, Germany. KDE "
-#~| "e.V. represents the KDE community in legal and financial matters. See <a "
-#~| "href=\"http://www.kde-ev.org/\">http://www.kde-ev.org</a> for "
-#~| "information on KDE e.V.<br /><br />KDE benefits from financial support. "
-#~| "Most of the funds raised are used to reimburse members and others for "
-#~| "expenses they incur when contributing to KDE. You are encouraged to "
-#~| "support KDE through a financial donation, using one of the ways "
-#~| "described at <a href=\"http://www.kde.org/support/\">http://www.kde.org/"
-#~| "support/</a>.<br /><br />Thank you very much in advance for your support."
-#~| "</html>"
 #~ msgid ""
 #~ "<html>KDE software is and will always be available free of charge, "
 #~ "however creating it is not free.<br /><br />To support development the "
@@ -4051,7 +3992,6 @@ msgstr "Noklusējums"
 #~ msgstr "Norādiet lietotājvārdu un paroli."
 
 #, fuzzy
-#~| msgid "&Keep password"
 #~ msgid "Use this password:"
 #~ msgstr "&Saglabāt paroli"
 
@@ -5727,8 +5667,6 @@ msgstr "Noklusējums"
 #~ msgstr "Sudāniešu"
 
 #, fuzzy
-#~| msgctxt "KCharselect unicode block name"
-#~| msgid "Katakana"
 #~ msgctxt "KCharselect unicode block name"
 #~ msgid "Batak"
 #~ msgstr "Katakana"
@@ -5982,8 +5920,6 @@ msgstr "Noklusējums"
 #~ msgstr "Javiešu"
 
 #, fuzzy
-#~| msgctxt "KCharselect unicode block name"
-#~| msgid "Ethiopic Extended"
 #~ msgctxt "KCharselect unicode block name"
 #~ msgid "Ethiopic Extended-A"
 #~ msgstr "Etiopiešu paplašinātais"
@@ -6739,7 +6675,6 @@ msgstr "Noklusējums"
 #~ msgstr "Rīkjoslas iestatījumi"
 
 #, fuzzy
-#~| msgid "Orientation"
 #~ msgctxt "Toolbar orientation"
 #~ msgid "Orientation"
 #~ msgstr "Novietojums"
@@ -8044,7 +7979,6 @@ msgstr "Noklusējums"
 #~ "%2"
 
 #, fuzzy
-#~| msgid "KDEInit could not launch '%1'."
 #~ msgid "KDEInit could not launch '%1'"
 #~ msgstr "KDEInit nevar palaist '%1'."
 
@@ -8663,11 +8597,6 @@ msgstr "Noklusējums"
 #~ msgstr "Lūdzu, ievadiet datus par sevi."
 
 #, fuzzy
-#~| msgctxt ""
-#~| "the price of a download item, parameter 1 is the currency, 2 is the price"
-#~| msgid ""
-#~| "This items costs %1 %2.\n"
-#~| "Do you want to buy it?"
 #~ msgctxt ""
 #~ "the price of a download item, parameter 1 is the currency, 2 is the price"
 #~ msgid ""
@@ -8769,7 +8698,6 @@ msgstr "Noklusējums"
 #~ msgstr "Pārrakstīt esošu failu?"
 
 #, fuzzy
-#~| msgid "Download File:"
 #~ msgid "Download File"
 #~ msgstr "Lejupielādēt failu:"
 
@@ -9961,21 +9889,17 @@ msgstr "Noklusējums"
 #~ msgstr "Kas &tas ir"
 
 #, fuzzy
-#~| msgid "&OK"
 #~ msgid "OK"
 #~ msgstr "&Labi"
 
 #, fuzzy
-#~| msgid "Cannot open %1 for reading"
 #~ msgid "Cannot open session"
 #~ msgstr "Neizdevās atvērt %1 lasīšanai"
 
 #, fuzzy
-#~| msgid "Cannot seek past eof"
 #~ msgid "Cannot create prompt job!"
 #~ msgstr "Nevar meklēt aiz eof"
 
 #, fuzzy
-#~| msgid "Communication error"
 #~ msgid "Backend communication error"
 #~ msgstr "Sakaru kļūda"
